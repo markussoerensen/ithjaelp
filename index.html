@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-hjælp i Egtved & Vejle | Online & Hjemmebesøg</title>
+    <meta name="description" content="Lokal IT-hjælp i Egtved og Vejle. Online fjernhjælp og hjemmebesøg. Ingen løsning - ingen betaling. Fast pris fra 500 kr.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Trust Badge */
+        .trust-badge {
+            background: white;
+            color: #2c3e50;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .trust-badge {
+                display: block;
+                margin: 10px auto;
+                max-width: 90%;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-card ul li {
+            padding: 8px 0;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .service-card ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* Guarantee Section */
+        .guarantee {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .guarantee h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .guarantee p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .guarantee-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .guarantee-point {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .guarantee-point h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 50px;
+        }
+
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .price-card:hover {
+            transform: scale(1.05);
+            border-color: #3498db;
+        }
+
+        .price-card h3 {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 3em;
+            color: #3498db;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .price-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .price-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* Exclusions */
+        .exclusions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 40px 0;
+        }
+
+        .exclusions h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .exclusions ul {
+            list-style: none;
+        }
+
+        .exclusions ul li {
+            padding: 8px 0;
+            color: #856404;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .exclusions ul li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            margin: 40px 0;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 10px;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .contact-button:hover {
+            background: #229954;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .contact-method-card {
+            background: rgba(255,255,255,0.15);
+            padding: 40px 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-method-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .method-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .contact-method-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        .contact-method-card p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .method-button {
+            display: inline-block;
+            background: white;
+            color: #2c3e50;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .method-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .contact-details {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 30px auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-details p {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        /* Location */
+        .location {
+            background: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .location h2 {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .location p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .location-icon {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            .service-grid,
+            .price-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .price {
+                font-size: 2.5em;
+            }
+
+            .contact-button {
+                display: block;
+                margin: 10px auto;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Section spacing */
+        section {
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>💻 Lokal IT-hjælp</h1>
+            <p>Egtved & Vejle omegn</p>
+            <div class="trust-badge">
+                ✅ Ingen løsning – ingen betaling
+            </div>
+            <div class="trust-badge" style="background: #e74c3c; margin-left: 15px;">
+                🌙 Aften & weekend support
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.2em; margin-bottom: 20px;">Hvordan kan jeg hjælpe?</h2>
+            <p style="text-align: center; font-size: 1.1em; color: #666; max-width: 700px; margin: 0 auto 40px;">
+                Jeg tilbyder både online fjernhjælp og hjemmebesøg, så du kan vælge hvad der passer dig bedst.
+            </p>
+
+            <div class="service-grid">
+                <!-- Online Help -->
+                <div class="service-card">
+                    <div class="service-icon">🧑‍🔧</div>
+                    <h3>Online IT-hjælp</h3>
+                    <p>Mange problemer kan løses, mens du sidder hjemme hos dig selv.</p>
+                    <p>Jeg hjælper via et meget simpelt program, og du kan altid se, hvad jeg laver på skærmen. Du bestemmer hele tiden, og jeg går først i gang, når du er tryg ved det.</p>
+                    
+                    <h4 style="margin-top: 20px; color: #2c3e50;">Fordele:</h4>
+                    <ul>
+                        <li>Hurtig hjælp</li>
+                        <li>Du slipper for at få besøg</li>
+                        <li>Billigere end hjemmebesøg</li>
+                    </ul>
+                </div>
+
+                <!-- Home Visit -->
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>IT-hjælp hjemme hos dig</h3>
+                    <p>Foretrækker du personlig hjælp, kommer jeg også gerne hjem til dig.</p>
+                    
+                    <h4 style="margin-top: 20px; color: #2c3e50;">Velegnet hvis:</h4>
+                    <ul>
+                        <li>Internet og Wi-Fi driller</li>
+                        <li>Printer, kabler eller router skal kigges på</li>
+                        <li>Du har nyt udstyr, der skal sættes op</li>
+                        <li>Du bare gerne vil have en til at kigge med</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee" id="guarantee">
+        <div class="container">
+            <h2>✅ Ingen løsning – ingen betaling</h2>
+            <p>
+                Du betaler kun, hvis den aftalte opgave bliver løst. Vi aftaler én konkret ting, vi skal have til at virke. 
+                Hvis det ikke kan løses (fx hvis udstyret er defekt), så koster det ikke noget.
+            </p>
+            <p style="font-size: 1.1em; font-weight: 600;">
+                Det giver tryghed og ingen ubehagelige overraskelser.
+            </p>
+
+            <div class="guarantee-points">
+                <div class="guarantee-point">
+                    <h3>🤝 Gennemsigtig proces</h3>
+                    <p>Vi gennemgår opgaven sammen først</p>
+                </div>
+                <div class="guarantee-point">
+                    <h3>💯 Fair priser</h3>
+                    <p>Fast pris aftalt på forhånd</p>
+                </div>
+                <div class="guarantee-point">
+                    <h3>🛡️ Tryg ved hjælpen</h3>
+                    <p>Du kan se alt hvad der sker</p>
+                </div>
+                <div class="guarantee-point">
+                    <h3>🌙 Fleksible tider</h3>
+                    <p>Også aften og weekend</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2>💰 Priser</h2>
+            
+            <div class="price-cards">
+                <div class="price-card">
+                    <h3>🧑‍🔧 Online IT-hjælp</h3>
+                    <div class="price">500 kr</div>
+                    <p>Op til 60 minutter</p>
+                    <ul>
+                        <li>✓ Fjernhjælp via simpelt program</li>
+                        <li>✓ Du ser hvad der sker</li>
+                        <li>✓ Hurtig løsning</li>
+                        <li>✓ Ingen kørsel nødvendig</li>
+                        <li>✓ Også aften & weekend</li>
+                    </ul>
+                </div>
+
+                <div class="price-card">
+                    <h3>🏠 Hjemmebesøg</h3>
+                    <div class="price">600 kr</div>
+                    <p>Op til 60 minutter</p>
+                    <ul>
+                        <li>✓ Personlig hjælp hos dig</li>
+                        <li>✓ Kørsel inkluderet</li>
+                        <li>✓ Hands-on support</li>
+                        <li>✓ Fysisk opsætning</li>
+                        <li>✓ Også aften & weekend</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exclusions">
+                <h3>⚠️ Hvad dækker garantien ikke?</h3>
+                <ul>
+                    <li>Hvis udstyret er defekt</li>
+                    <li>Fejl hos internetudbyderen</li>
+                    <li>Låste eller hackede konti</li>
+                    <li>Problemer uden for min kontrol</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic;">
+                    Dette gennemgår vi altid sammen, inden vi starter.
+                </p>
+            </div>
+
+            <p style="text-align: center; font-size: 1.1em; color: #666; margin-top: 30px;">
+                <strong>Ekstra tid</strong> aftales altid på forhånd.<br>
+                Betaling via MobilePay.
+            </p>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="location">
+        <div class="container">
+            <div class="location-icon">📍</div>
+            <h2>Lokalområde</h2>
+            <p>
+                Jeg dækker Egtved og Vejle omegn. Kørsel er inkluderet i prisen for hjemmebesøg i lokalområdet.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>📞 Kom i kontakt</h2>
+            <p>Første kontakt foregår via email eller SMS – så kan vi finde den bedste løsning for dig.</p>
+            
+            <div class="contact-details">
+                <p><strong>Fortæl gerne:</strong></p>
+                <p>✓ Hvad der driller</p>
+                <p>✓ Om du ønsker online hjælp eller hjemmebesøg</p>
+                <p>✓ Hvornår det passer dig bedst (også aften/weekend)</p>
+                <p style="margin-top: 20px; font-size: 1.2em;">
+                    Så finder vi en løsning i ro og mag 😊
+                </p>
+            </div>
+
+            <div class="contact-methods">
+                <div class="contact-method-card">
+                    <div class="method-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>Beskriv dit problem i en email</p>
+                    <a href="mailto:markus.soerensen@protonmail.com" class="method-button">Send email</a>
+                </div>
+
+                <div class="contact-method-card">
+                    <div class="method-icon">💬</div>
+                    <h3>SMS</h3>
+                    <p>Send en SMS med dit problem</p>
+                    <a href="sms:+4553557076" class="method-button">Send SMS</a>
+                </div>
+            </div>
+
+            <p style="margin-top: 40px; opacity: 0.9; font-size: 1.1em;">
+                <strong>Jeg vender tilbage hurtigst muligt</strong> – typisk inden for få timer 😊
+            </p>
+            
+            <p style="margin-top: 20px; opacity: 0.8; font-size: 0.95em;">
+                <em>Foretrækker du at ringe? Det kan vi aftale efter første kontakt.</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lokal IT-hjælp | Egtved & Vejle</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Lavet med ❤️ til lokale kunder
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add subtle animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.service-card, .price-card, .guarantee-point, .contact-method-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
